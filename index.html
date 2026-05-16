@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的待办清单</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="header" aria-labelledby="page-title">
+        <p class="eyebrow">Codex 初学者项目</p>
+        <h1 id="page-title">我的待办清单</h1>
+        <p class="subtitle">从添加第一件小事开始，练习让 Codex 帮你读代码、改功能、修问题。</p>
+      </section>
+
+      <section class="todo-panel" aria-label="待办清单">
+        <section class="panel-section add-section" aria-label="添加任务">
+          <h2 class="section-title">添加任务</h2>
+          <form class="todo-form" id="todo-form">
+            <input
+              class="todo-input"
+              id="todo-input"
+              type="text"
+              autocomplete="off"
+              placeholder="输入一个任务，比如：学习 Codex 20 分钟"
+            />
+            <button class="primary-button" id="todo-submit" type="submit">添加</button>
+            <button class="cancel-edit-button hidden" id="cancel-edit" type="button">取消</button>
+            <label class="priority-select-label" for="todo-priority">
+              优先级
+              <select class="priority-select" id="todo-priority">
+                <option value="normal">普通</option>
+                <option value="important">重要</option>
+                <option value="urgent">紧急</option>
+              </select>
+            </label>
+            <textarea
+              class="todo-note-input"
+              id="todo-note"
+              rows="2"
+              placeholder="备注，可选，比如：先看 README，再改一个小功能"
+            ></textarea>
+          </form>
+        </section>
+
+        <section class="panel-section schedule-section" aria-label="日期和天气">
+          <h2 class="section-title">日期 / 天气</h2>
+          <div class="calendar-bar" aria-label="选择日期查看任务和天气">
+            <span class="calendar-label">选择日期</span>
+            <div class="date-filters">
+              <button class="date-filter-button active" type="button" data-date-filter="all-dates">
+                全部日期
+              </button>
+              <button class="date-filter-button" type="button" data-date-filter="today">今天</button>
+              <button class="date-filter-button" type="button" data-date-filter="this-week">
+                本周任务
+              </button>
+              <button class="date-filter-button" type="button" data-date-filter="next-week">
+                下周任务
+              </button>
+            </div>
+            <div class="custom-date-view">
+              <input class="view-date-input" id="view-date" type="date" aria-label="指定查看日期" />
+              <button class="date-filter-button" id="view-date-button" type="button">查看</button>
+            </div>
+          </div>
+
+          <section class="weather-panel" aria-label="今日天气建议">
+            <div class="weather-heading">
+              <div class="weather-title-row">
+                <span class="weather-title">所选日期天气</span>
+              </div>
+              <span class="weather-advice" id="weather-advice">天气晴朗，适合安排出门、运动或处理外出事项。</span>
+            </div>
+            <div class="weather-options" aria-label="选择天气">
+              <button class="weather-button active" type="button" data-weather="sunny">晴</button>
+              <button class="weather-button" type="button" data-weather="cloudy">阴</button>
+              <button class="weather-button" type="button" data-weather="rainy">雨</button>
+              <button class="weather-button" type="button" data-weather="hot">热</button>
+              <button class="weather-button" type="button" data-weather="cold">冷</button>
+            </div>
+          </section>
+
+          <section class="stats-panel" aria-label="任务统计">
+            <button class="stat-item" type="button" data-stat-filter="today-left">
+              <span class="stat-label">今天还剩</span>
+              <strong class="stat-value" id="today-left-count">0</strong>
+              <span class="stat-note">个任务</span>
+            </button>
+            <button class="stat-item" type="button" data-stat-filter="week-completed">
+              <span class="stat-label">本周完成</span>
+              <strong class="stat-value" id="week-completed-count">0</strong>
+              <span class="stat-note">个任务</span>
+            </button>
+            <button class="stat-item stat-item-danger" type="button" data-stat-filter="overdue">
+              <span class="stat-label">已经过期</span>
+              <strong class="stat-value" id="overdue-count">0</strong>
+              <span class="stat-note">个任务</span>
+            </button>
+          </section>
+        </section>
+
+        <section class="panel-section controls-section" aria-label="搜索和筛选">
+          <h2 class="section-title">搜索 / 筛选</h2>
+          <div class="search-bar" aria-label="搜索任务">
+            <input
+              class="search-input"
+              id="task-search"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索任务，比如：阅读、运动、会议"
+            />
+            <button class="clear-search-button hidden" id="clear-search" type="button">清除</button>
+          </div>
+          <p class="search-status hidden" id="search-status" aria-live="polite"></p>
+
+          <div class="toolbar">
+            <div class="status-info">
+              <span class="count" id="todo-count">0 个未完成任务</span>
+              <span class="add-priority-status" id="add-priority-status">当前优先级：普通</span>
+            </div>
+            <div class="toolbar-actions">
+              <div class="filters" aria-label="筛选任务">
+                <button class="filter-button active" type="button" data-filter="all">全部</button>
+                <button class="filter-button" type="button" data-filter="active">未完成</button>
+                <button class="filter-button" type="button" data-filter="completed">已完成</button>
+              </div>
+              <button class="clear-button" id="clear-completed" type="button">清空已完成</button>
+              <div class="backup-actions" aria-label="任务备份">
+                <button class="backup-button" id="export-data" type="button">导出</button>
+                <button class="backup-button" id="import-data" type="button">导入</button>
+                <input class="hidden" id="import-file" type="file" accept=".txt,.json,application/json,text/plain" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="backup-panel hidden" id="backup-panel" aria-label="备份内容">
+          <div class="backup-panel-heading">
+            <strong id="backup-status">备份已准备好</strong>
+            <button class="backup-close-button" id="close-backup" type="button" aria-label="关闭备份内容">
+              ×
+            </button>
+          </div>
+          <textarea
+            class="backup-text"
+            id="backup-text"
+            readonly
+            aria-label="导出的备份内容"
+          ></textarea>
+          <div class="backup-panel-actions">
+            <button class="backup-button" id="download-backup" type="button">下载备份文件</button>
+            <button class="backup-button" id="copy-backup" type="button">复制备份内容</button>
+          </div>
+        </section>
+
+        <section class="panel-section list-section" aria-label="任务列表">
+          <h2 class="section-title">任务列表</h2>
+          <ul class="todo-list" id="todo-list"></ul>
+          <p class="empty-state" id="empty-state">现在还没有任务，先添加一个吧。</p>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
